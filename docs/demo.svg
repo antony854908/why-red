@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 611" role="img" aria-label="why-red output">
+<style>
+text{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;animation:in .2s both}
+@keyframes in{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){text{animation:none}}
+.t{fill:#d7dce2}.c{fill:#fff;font-weight:700}.d{fill:#929ba6}.r{fill:#ff8278;font-weight:700}.g{fill:#6fd08c;font-weight:700}.y{fill:#f2c14e}
+</style>
+<rect width="880" height="611" rx="10" fill="#15181c"/>
+<text class="c" x="24" y="36" style="animation-delay:0.00s" xml:space="preserve">$ npx why-red</text>
+<text class="d" x="24" y="57" style="animation-delay:0.45s" xml:space="preserve">· running "npm test" with nothing changed</text>
+<text class="d" x="24" y="78" style="animation-delay:0.90s" xml:space="preserve">· trying timezone: Time zone UTC</text>
+<text class="d" x="24" y="99" style="animation-delay:1.35s" xml:space="preserve">· confirming: Time zone</text>
+<text class="d" x="24" y="120" style="animation-delay:1.80s" xml:space="preserve">· trying env: 2 differences together</text>
+<text class="t" x="24" y="141" style="animation-delay:2.25s" xml:space="preserve"></text>
+<text class="r" x="24" y="162" style="animation-delay:2.40s" xml:space="preserve">CAUSE: Time zone</text>
+<text class="t" x="24" y="183" style="animation-delay:2.45s" xml:space="preserve">  here Asia/Bangkok, in CI UTC</text>
+<text class="t" x="24" y="204" style="animation-delay:2.50s" xml:space="preserve"></text>
+<text class="g" x="24" y="225" style="animation-delay:2.55s" xml:space="preserve">  like here  passes 3/3</text>
+<text class="r" x="24" y="246" style="animation-delay:2.60s" xml:space="preserve">  like CI    fails 3/3</text>
+<text class="t" x="24" y="267" style="animation-delay:2.65s" xml:space="preserve"></text>
+<text class="t" x="24" y="288" style="animation-delay:2.70s" xml:space="preserve">  Failing:</text>
+<text class="t" x="24" y="309" style="animation-delay:2.75s" xml:space="preserve">    invoice is due on the first of the month</text>
+<text class="t" x="24" y="330" style="animation-delay:2.80s" xml:space="preserve"></text>
+<text class="d" x="24" y="351" style="animation-delay:2.85s" xml:space="preserve">  |   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:</text>
+<text class="d" x="24" y="372" style="animation-delay:2.90s" xml:space="preserve">  |   + '2026-1-31'</text>
+<text class="d" x="24" y="393" style="animation-delay:2.95s" xml:space="preserve">  |   - '2026-2-1'</text>
+<text class="t" x="24" y="414" style="animation-delay:3.00s" xml:space="preserve"></text>
+<text class="t" x="24" y="435" style="animation-delay:3.05s" xml:space="preserve">  Reproduce:</text>
+<text class="y" x="24" y="456" style="animation-delay:3.10s" xml:space="preserve">    TZ=UTC npm test</text>
+<text class="t" x="24" y="477" style="animation-delay:3.15s" xml:space="preserve">  Fix:</text>
+<text class="t" x="24" y="498" style="animation-delay:3.20s" xml:space="preserve">    Compare moments in UTC, or pass an explicit time zone where the code formats or splits dates.</text>
+<text class="t" x="24" y="519" style="animation-delay:3.25s" xml:space="preserve"></text>
+<text class="t" x="24" y="540" style="animation-delay:3.30s" xml:space="preserve">Ruled out: environment variables</text>
+<text class="t" x="24" y="561" style="animation-delay:3.35s" xml:space="preserve"></text>
+<text class="d" x="24" y="582" style="animation-delay:3.40s" xml:space="preserve">7 runs in temporary copies. Your files were not changed.</text>
+</svg>

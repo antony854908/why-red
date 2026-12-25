@@ -1,0 +1,45 @@
+{
+  "name": "why-red",
+  "version": "0.1.0",
+  "description": "Tests pass on your machine and fail in CI. why-red changes one difference at a time until yours fails too, then names the cause.",
+  "type": "module",
+  "bin": {
+    "why-red": "src/cli.mjs"
+  },
+  "files": [
+    "src",
+    "skills",
+    "README.md",
+    "README.th.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "examples": "node examples/build.mjs"
+  },
+  "keywords": [
+    "ci",
+    "github-actions",
+    "debugging",
+    "flaky-tests",
+    "mcp",
+    "mcp-server",
+    "agent-skills",
+    "claude-code",
+    "codex"
+  ],
+  "author": "antony854908",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/antony854908/why-red.git"
+  },
+  "homepage": "https://github.com/antony854908/why-red#readme",
+  "bugs": "https://github.com/antony854908/why-red/issues",
+  "license": "MIT",
+  "dependencies": {
+    "yaml": "^2.9.1"
+  }
+}
