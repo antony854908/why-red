@@ -30,8 +30,8 @@ export function mergeChanges(atoms) {
 
 /** Runs the test command in fresh copies with chosen differences applied. */
 export class Experiment {
-  constructor({ repo, ci, sandbox, env, ecosystem, python, timeoutMs }) {
-    Object.assign(this, { repo, ci, sandbox, env, ecosystem, python, timeoutMs });
+  constructor({ repo, ci, sandbox, env, ecosystem, python, timeoutMs, signal }) {
+    Object.assign(this, { repo, ci, sandbox, env, ecosystem, python, timeoutMs, signal });
     this.templates = new Map();
     this.runs = 0;
   }
@@ -48,11 +48,13 @@ export class Experiment {
       }
       return outcome;
     } catch (error) {
+      if (error?.name === 'AbortError') throw error;
       return { skipped: String(error.message ?? error), failed: false };
     }
   }
 
   async #execute(plan) {
+    this.#check();
     const env = { ...this.env, ...plan.set };
     for (const key of plan.unset) delete env[key];
     if (plan.nodeOptions) env.NODE_OPTIONS = `${env.NODE_OPTIONS ?? ''} ${plan.nodeOptions}`.trim();
@@ -60,11 +62,13 @@ export class Experiment {
       const version = await resolveNode(plan.runtime.spec);
       if (!version) throw new Error(`could not tell which Node.js release "${plan.runtime.spec}" means`);
       prependPath(env, await fetchNode(version));
+      this.#check();
     }
 
     let template = null;
     if (plan.install || plan.runtime?.ecosystem === 'python') {
       template = await this.#installed(plan, env);
+      this.#check();
       if (template.failed) {
         return this.#outcome({ code: 1, output: template.output, ms: template.ms }, 'install', [template.dir]);
       }
@@ -93,10 +97,12 @@ export class Experiment {
         // CI builds after a clean checkout, so ignored build output is not really missing there.
         for (const command of this.ci.build) {
           const built = await this.#shell(command, cwd, env);
+          this.#check();
           if (built.code !== 0) return this.#outcome(built, 'build', [dir]);
         }
       }
       const result = await this.#shell(this.ci.command + plan.args, cwd, env);
+      this.#check();
       const outcome = this.#outcome(result, 'test', [dir]);
       if (fs.existsSync(record)) outcome.order = JSON.parse(fs.readFileSync(record, 'utf8'));
       return outcome;
@@ -105,10 +111,15 @@ export class Experiment {
     }
   }
 
+  /** Stop the run when the client cancels the request. */
+  #check() {
+    if (this.signal?.aborted) throw this.signal.reason;
+  }
+
   #shell(command, cwd, env) {
     // cmd.exe does not treat single quotes as quotes, the shell in CI does.
     const line = WIN && !command.includes('"') ? command.replaceAll("'", '"') : command;
-    return runShell(line, { cwd, env, timeoutMs: this.timeoutMs });
+    return runShell(line, { cwd, env, timeoutMs: this.timeoutMs, signal: this.signal });
   }
 
   #outcome(result, phase, folders) {
@@ -152,7 +163,8 @@ export class Experiment {
     }
     const cwd = path.join(dir, this.ci.directory);
     for (const command of commands) {
-      const result = await runShell(command, { cwd, env, timeoutMs: Math.max(this.timeoutMs, 600_000) });
+      const result = await runShell(command, { cwd, env, timeoutMs: Math.max(this.timeoutMs, 600_000), signal: this.signal });
+      this.#check();
       if (result.code !== 0) return { dir, venv, failed: true, output: result.output, ms: result.ms };
     }
     return { dir, venv, failed: false };

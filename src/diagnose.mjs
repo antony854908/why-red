@@ -130,7 +130,7 @@ export async function diagnose(options = {}, onProgress = () => {}) {
   };
   process.once('SIGINT', stop);
 
-  const experiment = new Experiment({ ...found, sandbox, timeoutMs: limitMs });
+  const experiment = new Experiment({ ...found, sandbox, timeoutMs: limitMs, signal: options.signal });
   experiment.recordOrder = groups.some((group) => group.runner === 'pytest');
   const causes = [];
   const tried = [];

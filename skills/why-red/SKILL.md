@@ -7,6 +7,8 @@ description: Find out why tests pass locally and fail in CI. Use when a GitHub A
 
 Applies the differences between this machine and the CI job one at a time, in temporary copies of the repository, and runs the tests until they fail the way CI does. It gives you a cause with pass and fail counts, so you do not have to push guesses.
 
+If the why-red MCP server is connected, use its tools instead of the CLI: `list_differences`, `inspect_ci` and `find_cause` return the same facts, with a readable summary and JSON. The steps and rules below still apply.
+
 ## Steps
 
 1. List the differences. This runs no tests.

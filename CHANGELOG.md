@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0 — 2026-12-27
+
+MCP server built for AI agents.
+
+- Server instructions: initialize now tells the model how to read each verdict and what not to claim.
+- Tools: `list_differences`, new `inspect_ci` (test command, runner, versions, env, install and build steps) and `find_cause` (now also takes `skip`, `repeat`, `max_runs`, `workflow` and `job`).
+- Structured output: output schemas and `structuredContent` JSON on protocol 2025-06-18 and later, and a readable text summary for every client.
+- Resources: `why-red://skill` and `why-red://report/latest` (the last diagnosis report of the session).
+- A prompt: `diagnose_ci_failure`.
+- Argument validation with messages a model can act on, and cancellation: `notifications/cancelled` kills the running test and the server keeps answering.
+
 ## 0.1.0 — 2026-12-27
 
 First release.

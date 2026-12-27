@@ -58,9 +58,9 @@ test('MCP server: handshake, tools, progress and errors', async (t) => {
   const hello = await ask('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 't', version: '1' } });
   assert.equal(hello.result.protocolVersion, '2025-06-18');
   server.stdin.write('{"jsonrpc":"2.0","method":"notifications/initialized"}\n');
-  assert.deepEqual((await ask('tools/list')).result.tools.map((tool) => tool.name), ['list_differences', 'find_cause']);
+  assert.deepEqual((await ask('tools/list')).result.tools.map((tool) => tool.name), ['list_differences', 'inspect_ci', 'find_cause']);
   const found = await ask('tools/call', { name: 'find_cause', arguments: { directory: dir, only: ['env'] }, _meta: { progressToken: 'p' } });
-  assert.equal(JSON.parse(found.result.content[0].text).causes[0].changes[0].id, 'env:PRICE_FORMAT');
+  assert.equal(found.result.structuredContent.causes[0].changes[0].id, 'env:PRICE_FORMAT');
   assert.ok(messages.some((message) => message.method === 'notifications/progress'));
   const failed = await ask('tools/call', { name: 'list_differences', arguments: { directory: path.parse(dir).root } });
   assert.equal(failed.result.isError, true);

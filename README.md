@@ -73,7 +73,12 @@ A cause is only called a cause when the tests fail every time with it and pass e
 }
 ```
 
-It has two tools: `list_differences` (fast, runs no tests) and `find_cause`.
+It tells the model how to read a verdict, and has:
+
+- **Tools:** `list_differences` (fast, runs no tests), `inspect_ci` (the command, runner, versions, env and steps why-red reads from the workflow) and `find_cause` (runs the tests and returns the cause, counts, reproduce command and fix as JSON).
+- **Resources:** `why-red://skill` (the agent skill) and `why-red://report/latest` (the last diagnosis report of the session).
+- **Prompt:** `diagnose_ci_failure`, a ready-made request that walks the model through the tools.
+- Progress updates while the tests run, and cancellation when the client aborts.
 
 ## Try the examples
 

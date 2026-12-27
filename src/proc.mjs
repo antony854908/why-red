@@ -38,9 +38,13 @@ export function killRunning() {
   running.forEach(killTree);
 }
 
-/** Run a shell command. Resolves with { code, output, timedOut, ms }, never rejects. */
-export function runShell(command, { cwd, env, timeoutMs }) {
+/** Run a shell command. Resolves with { code, output, timedOut, aborted, ms }, never rejects. */
+export function runShell(command, { cwd, env, timeoutMs, signal }) {
   return new Promise((resolve) => {
+    if (signal?.aborted) {
+      resolve({ code: 1, output: '', timedOut: false, aborted: true, ms: 0 });
+      return;
+    }
     const started = Date.now();
     const child = spawn(command, {
       cwd,
@@ -53,6 +57,13 @@ export function runShell(command, { cwd, env, timeoutMs }) {
     running.add(child);
     let output = '';
     let timedOut = false;
+    let aborted = false;
+    const onAbort = () => {
+      aborted = true;
+      killTree(child);
+    };
+    signal?.addEventListener('abort', onAbort, { once: true });
+    if (signal?.aborted) onAbort();
     const collect = (chunk) => {
       output += chunk;
       if (output.length > MAX_OUTPUT) output = output.slice(-MAX_OUTPUT / 2);
@@ -65,8 +76,9 @@ export function runShell(command, { cwd, env, timeoutMs }) {
     }, timeoutMs);
     const done = (code) => {
       clearTimeout(timer);
+      signal?.removeEventListener('abort', onAbort);
       running.delete(child);
-      resolve({ code, output, timedOut, ms: Date.now() - started });
+      resolve({ code, output, timedOut, aborted, ms: Date.now() - started });
     };
     child.on('error', (error) => {
       output += String(error);
