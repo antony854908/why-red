@@ -2,6 +2,13 @@
 
 <p align="center"><b>Tests pass on your machine and fail in CI. Find out why without pushing guesses.</b></p>
 
+<p align="center">
+  <a href="https://www.npmjs.com/package/why-red"><img src="https://img.shields.io/npm/v/why-red?color=cb3837&label=npm" alt="npm version"></a>
+  <a href="https://github.com/antony854908/why-red/actions/workflows/ci.yml"><img src="https://github.com/antony854908/why-red/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/npm/l/why-red?color=blue" alt="MIT license"></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/node/v/why-red" alt="Node.js version"></a>
+</p>
+
 <p align="center"><img src="docs/demo.svg" width="760" alt="why-red runs npm test in temporary copies and reports the time zone as the cause: passes 3 of 3 like here, fails 3 of 3 like CI, with a command to reproduce it"></p>
 
 <p align="center"><a href="#quick-start">Quick start</a> · <a href="#what-it-tests">What it tests</a> · <a href="#use-it-with-an-ai-agent">AI agents</a> · <a href="#limits">Limits</a> · <a href="README.th.md">ภาษาไทย</a></p>

@@ -2,6 +2,13 @@
 
 <p align="center"><b>เทสต์ผ่านในเครื่อง แต่พังบน CI หาสาเหตุได้โดยไม่ต้องเดาแล้ว push ซ้ำ</b></p>
 
+<p align="center">
+  <a href="https://www.npmjs.com/package/why-red"><img src="https://img.shields.io/npm/v/why-red?color=cb3837&label=npm" alt="npm version"></a>
+  <a href="https://github.com/antony854908/why-red/actions/workflows/ci.yml"><img src="https://github.com/antony854908/why-red/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/npm/l/why-red?color=blue" alt="MIT license"></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/node/v/why-red" alt="Node.js version"></a>
+</p>
+
 <p align="center"><img src="docs/demo.svg" width="760" alt="why-red รัน npm test ในสำเนาชั่วคราว แล้วรายงานว่าเขตเวลาคือสาเหตุ พร้อมคำสั่งทำซ้ำ"></p>
 
 <p align="center"><a href="README.md">English</a></p>

@@ -1,0 +1,15 @@
+name: Feature request
+description: A difference why-red does not test yet, or an idea that would make it more useful.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: What did CI do that why-red could not explain?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What do you think it should do?
