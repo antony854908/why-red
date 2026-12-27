@@ -1,11 +1,14 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { test } from 'node:test';
 import { ddmin } from '../src/ddmin.mjs';
 import { casing, detectRunner, pythonDrift, timezone } from '../src/differences.mjs';
 import { failingTests, parseCiLog } from '../src/log.mjs';
 import { withEnv } from '../src/report.mjs';
 import { pickNode, satisfies } from '../src/runtimes.mjs';
-import { describeStep, expandMatrix, splitAssignments } from '../src/workflow.mjs';
+import { describeStep, expandMatrix, findTestSteps, splitAssignments } from '../src/workflow.mjs';
 
 test('ddmin finds every pair that must stay together', async () => {
   const items = Array.from({ length: 40 }, (_, i) => i);
@@ -19,6 +22,26 @@ test('matrix: axes, exclude and include', () => {
   assert.deepEqual(expandMatrix({ matrix: { node: [20, 22], os: ['a', 'b'], exclude: [{ node: 20, os: 'b' }], include: [{ node: 22, os: 'a', extra: 1 }, { node: 24, os: 'a' }] } }),
     [{ node: 20, os: 'a' }, { node: 22, os: 'a', extra: 1 }, { node: 22, os: 'b' }, { node: 24, os: 'a' }]);
   assert.deepEqual(expandMatrix(undefined), [{}]);
+});
+
+test('an install line that mentions pytest is not the test step', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wr-workflow-'));
+  try {
+    fs.mkdirSync(path.join(root, '.github', 'workflows'), { recursive: true });
+    fs.writeFileSync(path.join(root, '.github', 'workflows', 'ci.yml'), [
+      'jobs:',
+      '  test:',
+      '    runs-on: ubuntu-latest',
+      '    steps:',
+      '      - run: python -m pip install pytest',
+      '      - run: npm test',
+      '',
+    ].join('\n'));
+    const { steps } = findTestSteps(root);
+    assert.deepEqual(steps.map((entry) => entry.step.run), ['npm test']);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
 });
 
 test('reads env levels, matrix rows, install and build lines from a workflow', () => {

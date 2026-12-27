@@ -89,7 +89,12 @@ function versionFromFile(root, file) {
 
 /** Whether a step runs tests for a matrix row, such as `npm run ${{ matrix.task }}`. */
 const runsTests = (step, matrix) =>
-  lines(step.run).some((line) => TEST_COMMAND.test(substitute(line, { matrix }) ?? line));
+  lines(step.run).some((line) => {
+    // `python -m pip install pytest` installs the runner, it does not run tests.
+    if (INSTALL_LINE.test(line)) return false;
+    const resolved = substitute(line, { matrix }) ?? line;
+    return !INSTALL_LINE.test(resolved) && TEST_COMMAND.test(resolved);
+  });
 
 /** All steps in the repository's workflows that run tests, best candidate first. */
 export function findTestSteps(root) {

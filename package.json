@@ -1,6 +1,6 @@
 {
   "name": "why-red",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Tests pass on your machine and fail in CI. why-red changes one difference at a time until yours fails too, then names the cause.",
   "type": "module",
   "bin": {

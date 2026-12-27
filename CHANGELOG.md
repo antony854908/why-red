@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 — 2026-12-27
+
+- A step that installs a test runner (`python -m pip install pytest`) is no longer taken for the test step. why-red now reads its own CI as `npm test`.
+
 ## 0.2.0 — 2026-12-27
 
 MCP server built for AI agents.
